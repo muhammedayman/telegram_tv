@@ -1,6 +1,8 @@
 # Chat TV
 
-An Android TV app that plays the videos in your own Telegram chats and channels, and translates their subtitles into any language with AI. It also runs on phones, in landscape.
+An open Android TV and Google TV client for Telegram, written in Kotlin with Jetpack Compose, TDLib and Media3. It plays the videos in your own Telegram chats and channels, and translates their subtitles into any language with AI. It also runs on phones, in landscape.
+
+No trackers, no ads, and no server of its own. [PRIVACY.md](PRIVACY.md) lists everything it sends and where.
 
 It is an unofficial client. It isn't made or endorsed by Telegram.
 
@@ -213,6 +215,19 @@ Never commit or share `local.properties`, `keystore.properties` or the `.jks` fi
 
 The device tests need an emulator. Don't run them on a phone or TV you use, because they can sign you out and delete saved subtitles. See [.claude/skills/device-tests](.claude/skills/device-tests/SKILL.md).
 
+## Build your own Telegram TV app from this
+
+You can use this project as a starting point, with or without an AI coding tool.
+
+1. Fork or clone the repository, and open the folder in Android Studio or Claude Code.
+2. Create your own [local.properties](#set-up-localproperties) and [signing key](#set-up-keystoreproperties). Never use somebody else's.
+3. Change the app's name, its icon, and the `applicationId` in `app/build.gradle.kts`.
+4. In `CLAUDE.md`, replace the parts about devices, delivery, the signing certificate and current state with your own. In `deliver.sh`, replace the certificate too. Claude Code reads `CLAUDE.md` and the skills in `.claude/skills` by itself.
+
+Before you give your app to other people, read the [Telegram API terms](https://core.telegram.org/api/terms). This project doesn't meet all of them yet: for example, it doesn't show the official sponsored messages that apps with channels must support. The name can't contain "Telegram" unless "Unofficial" comes before it.
+
+Use it only for videos that you have the right to watch.
+
 ## How it's organised
 
 | Folder | Contents |
@@ -229,9 +244,7 @@ The device tests need an emulator. Don't run them on a phone or TV you use, beca
 
 ## Privacy
 
-- The app talks to Telegram, and to the AI provider you choose. For some languages it downloads a text-reading file from GitHub or jsDelivr.
-- The AI provider gets subtitle text. It gets pictures of the subtitle area only with **AI reads the pictures too**.
-- API keys are encrypted with a key that stays in the device's keystore. Android backup is off, because the app's storage holds the Telegram session.
+The app talks to Telegram and, only if you use AI, to the provider you choose. The developers receive nothing. [PRIVACY.md](PRIVACY.md) has the full list, and shows where to check it in the code.
 
 ## Known limits
 
@@ -242,3 +255,7 @@ The device tests need an emulator. Don't run them on a phone or TV you use, beca
 ## Built with
 
 [TDLib](https://github.com/tdlib/td), [Media3](https://github.com/androidx/media), [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android), [Jetpack Compose](https://developer.android.com/compose) and [ZXing](https://github.com/zxing/zxing).
+
+## License
+
+The code of this project is under the [MIT License](LICENSE). Files from other projects keep their own licenses: TDLib in `tdlib` (Boost Software License 1.0), OpenSSL inside its compiled files (OpenSSL License), and the Tesseract language files in `app/src/main/assets/tessdata` (Apache License 2.0).
