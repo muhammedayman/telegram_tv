@@ -1,0 +1,11 @@
+.gradle/
+build/
+.idea/
+.kotlin/
+*.iml
+local.properties
+*.jks
+*.keystore
+keystore.properties
+release/
+*.heic
